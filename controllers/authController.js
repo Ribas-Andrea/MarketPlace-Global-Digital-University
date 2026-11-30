@@ -21,7 +21,7 @@ exports.register = async (req, res) => {
     schema.is().min(8).has().uppercase().has().digits().has().not().spaces();
 
     if (!schema.validate(password)) {
-      return res.status(400).json({ message: 'Mot de passe trop faible' });
+      return res.status(400).json({ message: 'Mot de passe trop faible ou caractères non valides' });
     }
 
     const existingUser = await User.findOne({ username });
